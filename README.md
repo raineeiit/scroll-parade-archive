@@ -1,29 +1,39 @@
-# Welcome to your Lovable project
+# J.E.R.K — Culture & Trend Forecasting Platform
 
-This project was built with [Lovable](https://lovable.dev).
+A web application for tracking real-time global fashion, culture, and consumer behaviour signals.
 
-## Build with Lovable
+## Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- **Cursor-driven Hero Experience**: Dynamic dual-video scrubbing powered by user interaction.
+- **Trend Wall**: Real-time visual curation of emerging fashion and cultural trends.
+- **Global Insights**: High-level statistical telemetry mapping signals across 150+ countries.
+- **Editorial & Media**: Live signal feeds, trend reports, and short films.
+- **FAQ & Support**: Comprehensive answers to platform methodology and data coverage.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Tech Stack
 
-## Development
+- **Framework**: TanStack Start & React 19
+- **Routing**: TanStack Router
+- **Styling**: Tailwind CSS v4 & Custom CSS
+- **Animations**: Motion & GSAP
+- **Icons**: Lucide React
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Getting Started
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+### Installation
+
+```bash
+npm install
+```
+
+### Running Locally
+
+```bash
 npm run dev
 ```
 
-## Built with
+### Build
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```bash
+npm run build
+```

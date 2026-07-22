@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -37,9 +36,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -86,8 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "J.E.R.K — Read the room, read the future." },
       { name: "twitter:description", content: "AI-powered trend forecasting for fashion, culture and consumer behaviour — signals from 150+ countries, updated weekly." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5cfbc66e-264d-4585-be90-14cded4d6ace/id-preview-c4f249d3--59f2702e-fef7-4458-ac41-0f201c4650b8.lovable.app-1784713113597.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5cfbc66e-264d-4585-be90-14cded4d6ace/id-preview-c4f249d3--59f2702e-fef7-4458-ac41-0f201c4650b8.lovable.app-1784713113597.png" },
+      { property: "og:image", content: "https://thejerk.in/images/1.jpg" },
+      { name: "twitter:image", content: "https://thejerk.in/images/1.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
