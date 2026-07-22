@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -14,70 +11,39 @@ const LEFT_VIDEO =
 const RIGHT_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_39ca84eAE1ODL9hbR5VhoEj8tBf/hf_20260625_154401_a664f076-b971-4557-8728-40ef9ea4c49b.mp4";
 
-const IMAGES = [
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_104530_521b2f85-c0f3-4d0e-9704-b578315b4cb9.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103711_76ccdb8b-5043-4f47-9c54-4379713393ea.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103728_394f6a1b-85e2-4386-a4f6-408472a0a5b7.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103739_86743e0e-16a7-4bee-bf38-dd67985344dc.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103748_b2215dc8-a3a7-470d-b19a-5b87fa7d0c37.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103758_e919ce72-5c9d-4b87-9be6-d7647b34825c.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103808_013583d0-3386-4547-9832-37c7d8edb3ac.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103937_a0c49d0a-33eb-4ead-aea6-c1baf241acbc.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_103956_d18ed8fd-7b6f-4b86-91f9-20010fe38670.png&w=1920&q=85",
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260629_104034_ba5a9963-87ff-4008-a545-6bd686c088b5.png&w=1920&q=85",
+const TREND_IMAGES = Array.from({ length: 9 }, (_, i) => `https://thejerk.in/images/${i + 1}.jpg`);
+
+const FEATURES = [
+  { n: "01", tag: "TREND FORECASTING · SMART ALERTS", title: "SPOT IT BEFORE IT HITS", body: "Forecast emerging movements and get alerted before they break.", img: "https://thejerk.in/images/2.jpg" },
+  { n: "02", tag: "GLOBAL INSIGHTS · LIVE SIGNALS", title: "READ THE WORLD", body: "Track cultural signals and market shifts across 150+ countries.", img: "https://thejerk.in/images/5.jpg" },
+  { n: "03", tag: "CONSUMER BEHAVIOR · CULTURAL DATA", title: "KNOW WHAT THEY WANT", body: "Understand audience behaviour before demand becomes obvious.", img: "https://thejerk.in/images/7.jpg" },
+  { n: "04", tag: "AI ASSISTANT · INSTANT REPORTS", title: "ASK. ANALYZE. ACT.", body: "Turn millions of signals into answers, reports and decisions.", img: "https://thejerk.in/images/9.jpg" },
 ];
 
-const SYMBOLS = ["8", "$", "^^", "%", "/"];
+const STATS = [
+  { label: "THE CROWD", head: "CULTURE DOESN'T WAIT.", body: "A global community reading shifts in fashion, behaviour and culture before they become obvious.", value: "100K+", sub: "GLOBAL USERS" },
+  { label: "THE RANGE", head: "EVERYTHING CONNECTS.", body: "From fashion and beauty to technology, music and media — signals rarely exist in isolation.", value: "50+", sub: "INDUSTRIES COVERED" },
+  { label: "THE SIGNAL", head: "NOISE BECOMES PATTERN.", body: "Millions of cultural signals are tracked and connected to find movement before it becomes mainstream.", value: "10M+", sub: "DATA POINTS" },
+  { label: "THE WORLD", head: "TRENDS HAVE NO BORDERS.", body: "Local behaviour becomes global influence. We map emerging signals across markets worldwide.", value: "150+", sub: "COUNTRIES" },
+];
 
-function buildLayout(count: number, cols: number): number[] {
-  const cells: number[] = [];
-  let idx = 0;
-  let r = 0;
-  while (idx < count) {
-    const row: number[] = new Array(cols).fill(-1);
-    const a = (r * 2 + (r % 2)) % cols;
-    row[a] = idx++;
-    if (idx < count && r % 3 === 0) {
-      let b = (a + 2) % cols;
-      if (b === a) b = (a + 1) % cols;
-      row[b] = idx++;
-    }
-    cells.push(...row);
-    r++;
-  }
-  return cells;
-}
-
-const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
+const FAQS = [
+  { q: "What is J.E.R.K?", a: "J.E.R.K is an AI-powered trend forecasting platform built for fashion professionals, brands, creators, and enthusiasts. We aggregate signals across social, search, retail, and editorial sources to surface emerging trends weeks before they peak." },
+  { q: "How does trend forecasting work?", a: "Our AI models continuously monitor velocity signals from global sources across fashion, technology, food, culture, beauty, and entertainment. Each trend is ranked by a confidence score and growth curve." },
+  { q: "Which industries do you cover?", a: "Fashion & Apparel, Technology, Food & Beverage, Interior & Design, Beauty & Wellness, and Music & Entertainment — with real-time data from 150+ countries." },
+  { q: "Is there a free plan?", a: "Yes. The free plan lets you browse fashion updates, explore collections, and access basic trend signals — no credit card required." },
+  { q: "Who is it for?", a: "Designers, brand managers, trend researchers, buyers, content creators, stylists, and anyone who wants to stay ahead of cultural and consumer shifts." },
+  { q: "How is it different from other trend platforms?", a: "Unlike expensive annual reports, we deliver live, AI-driven signals updated daily across 150+ countries, combined with an AI stylist, editorials, and a personalised dashboard." },
+];
 
 function Index() {
-  const spacerRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
   const leftVideoRef = useRef<HTMLVideoElement>(null);
   const rightVideoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const infoRef = useRef<HTMLDivElement>(null);
-  const buyRef = useRef<HTMLDivElement>(null);
-  const footerRef = useRef<HTMLDivElement>(null);
-  const symbolRef = useRef<HTMLSpanElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
   const activeSideRef = useRef<"left" | "right">("right");
-  const [cols, setCols] = useState(4);
   const [videosReady, setVideosReady] = useState(0);
-
-  useEffect(() => {
-    const update = () => {
-      const w = window.innerWidth;
-      setCols(w < 640 ? 2 : w < 1024 ? 3 : 4);
-    };
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const layout = buildLayout(IMAGES.length, cols);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Custom cursor
   useEffect(() => {
@@ -92,11 +58,12 @@ function Index() {
     return () => window.removeEventListener("mousemove", move);
   }, []);
 
-  // Video scrubbing / autoplay
+  // Video scrubbing driven by cursor within hero section
   useEffect(() => {
     const left = leftVideoRef.current;
     const right = rightVideoRef.current;
-    if (!left || !right) return;
+    const hero = heroRef.current;
+    if (!left || !right || !hero) return;
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -125,7 +92,6 @@ function Index() {
       };
     }
 
-    // Desktop scrubbing
     let raf = 0;
     let mouseX = window.innerWidth / 2;
     const onMove = (e: MouseEvent) => {
@@ -142,16 +108,13 @@ function Index() {
         const active = activeSideRef.current === "left" ? left : right;
         if (!active.seeking) active.currentTime = 0;
       } else if (dx < 0) {
-        // left of center → RIGHT video
         activeSideRef.current = "right";
         left.style.display = "none";
         right.style.display = "block";
         const range = center - dead;
         const dist = -dx - dead;
         const p = Math.min(1, Math.max(0, dist / range));
-        if (right.duration && !right.seeking) {
-          right.currentTime = p * right.duration;
-        }
+        if (right.duration && !right.seeking) right.currentTime = p * right.duration;
       } else {
         activeSideRef.current = "left";
         right.style.display = "none";
@@ -159,9 +122,7 @@ function Index() {
         const range = center - dead;
         const dist = dx - dead;
         const p = Math.min(1, Math.max(0, dist / range));
-        if (left.duration && !left.seeking) {
-          left.currentTime = p * left.duration;
-        }
+        if (left.duration && !left.seeking) left.currentTime = p * left.duration;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -172,436 +133,266 @@ function Index() {
     };
   }, [videosReady]);
 
-  // Scroll RAF loop
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger);
-      const panel = panelRef.current!;
-      const wrap = wrapRef.current!;
-      const spacer = spacerRef.current!;
-      const canvas = canvasRef.current!;
-      const overlay = overlayRef.current!;
-      const info = infoRef.current!;
-      const buy = buyRef.current!;
-      const footer = footerRef.current!;
-
-      const setSpacer = () => {
-        const vh = window.innerHeight;
-        const maxScroll = Math.max(0, wrap.scrollHeight - vh);
-        spacer.style.height = `${vh + maxScroll + 2 * vh}px`;
-        return { vh, maxScroll };
-      };
-      let { vh, maxScroll } = setSpacer();
-
-      const onResize = () => {
-        const r = setSpacer();
-        vh = r.vh;
-        maxScroll = r.maxScroll;
-      };
-      window.addEventListener("resize", onResize);
-
-      // Panel slide via ScrollTrigger
-      const st = ScrollTrigger.create({
-        trigger: spacer,
-        start: "top top",
-        end: () => `+=${window.innerHeight}`,
-        scrub: true,
-        onUpdate: (self) => {
-          panel.style.transform = `translateY(${(1 - self.progress) * 100}vh)`;
-        },
-      });
-
-      const cards = Array.from(wrap.querySelectorAll<HTMLElement>(".bp-card"));
-      let lastSymbol = 0;
-      let raf = 0;
-
-      const loop = () => {
-        const scrollY = window.scrollY;
-        const isMobile = window.innerWidth < 640;
-        let panelOffset = 0;
-        if (scrollY <= vh) {
-          panelOffset = vh - scrollY;
-          wrap.style.transform = "translateY(0)";
-        } else {
-          panelOffset = 0;
-          const wrapY = Math.min(scrollY - vh, maxScroll);
-          wrap.style.transform = `translateY(${-wrapY}px)`;
-        }
-
-        cards.forEach((c) => {
-          const rect = c.getBoundingClientRect();
-          const top = rect.top + panelOffset;
-          const bottom = rect.bottom + panelOffset;
-          if (bottom <= 0 || top >= vh) {
-            c.style.transform = "scale(0)";
-            return;
-          }
-          const enter = Math.min(1, (vh - top) / (vh * 0.6));
-          const exit = Math.min(1, bottom / (vh * 0.4));
-          const s = Math.max(0, Math.min(enter, exit));
-          c.style.transform = `scale(${s})`;
-        });
-
-        // Videos visibility
-        if (canvas) {
-          canvas.style.visibility = scrollY > vh ? "hidden" : "visible";
-        }
-
-        // Outro
-        const outroStart = vh + maxScroll;
-        const outroOffset = isMobile ? 132 : 166;
-        if (scrollY > outroStart) {
-          const p = Math.min(1, (scrollY - outroStart) / (vh - 100));
-          overlay.style.opacity = String(p);
-          info.style.transform = `translateY(${-p * outroOffset}px)`;
-          buy.style.transform = `scale(${p})`;
-          footer.style.opacity = String(p);
-        } else {
-          overlay.style.opacity = "0";
-          info.style.transform = "translateY(0)";
-          buy.style.transform = "scale(0)";
-          footer.style.opacity = "0";
-        }
-
-        // Symbol randomize throttled
-        const now = performance.now();
-        if (now - lastSymbol > 80 && symbolRef.current) {
-          lastSymbol = now;
-          symbolRef.current.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-        }
-
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-
-      return () => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener("resize", onResize);
-        st.kill();
-      };
-    },
-    { scope: spacerRef }
-  );
-
   const onVideoReady = () => setVideosReady((v) => v + 1);
 
   return (
-    <div
-      id="scroll-spacer"
-      ref={spacerRef}
-      className="font-inter-tight relative select-none bg-white lg:cursor-none"
-      style={{ height: "500vh" }}
-    >
+    <div className="min-h-screen bg-[#f5f3ee] font-sans text-black lg:cursor-none selection:bg-black selection:text-[#f5f3ee]">
       {/* Custom cursor */}
       <div
         ref={cursorRef}
-        className="pointer-events-none fixed z-50 hidden lg:block"
-        style={{ mixBlendMode: "exclusion", transform: "translate(-50%,-50%)", left: 0, top: 0 }}
+        className="pointer-events-none fixed z-[60] hidden lg:block"
+        style={{ mixBlendMode: "difference", transform: "translate(-50%,-50%)", left: 0, top: 0 }}
       >
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-          <circle cx="24" cy="24" r="22.75" stroke="white" strokeWidth="2.5" />
-          <path
-            d="M18 16 L30 16 L30 32 L18 32 Z M24 16 L24 32 M18 24 L30 24"
-            stroke="white"
-            strokeWidth="1.5"
-            fill="none"
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="white" strokeWidth="2" />
+          <circle cx="24" cy="24" r="3" fill="white" />
+        </svg>
+      </div>
+
+      {/* Nav */}
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-black/10 bg-[#f5f3ee]/90 px-6 py-4 backdrop-blur lg:px-10">
+        <a href="#top" className="text-[15px] font-black tracking-[0.15em]">J.E.R.K</a>
+        <nav className="hidden items-center gap-8 text-[12px] font-semibold tracking-[0.15em] md:flex">
+          <a href="#discover" className="hover:opacity-60">DISCOVER ▾</a>
+          <a href="#trends" className="hover:opacity-60">TRENDS</a>
+          <a href="#editorial" className="hover:opacity-60">EDITORIAL</a>
+          <a href="#fashion-ai" className="hover:opacity-60">FASHION AI ▾</a>
+          <a href="#pricing" className="hover:opacity-60">PRICING</a>
+          <a href="#login" className="hover:opacity-60">LOG IN</a>
+        </nav>
+        <a
+          href="#get-started"
+          className="rounded-sm bg-[#3d2b6b] px-4 py-2 text-[12px] font-bold tracking-[0.15em] text-white transition-colors hover:bg-[#2b1e4e]"
+        >
+          GET STARTED ↗
+        </a>
+      </header>
+
+      {/* Hero */}
+      <section id="top" ref={heroRef} className="relative flex min-h-screen items-center justify-center overflow-hidden pt-24">
+        {/* Video backdrop (cursor-driven) */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{ opacity: videosReady >= 2 ? 0.55 : 0, transition: "opacity .6s ease" }}
+        >
+          <video
+            ref={leftVideoRef}
+            src={LEFT_VIDEO}
+            muted
+            playsInline
+            preload="auto"
+            onLoadedData={onVideoReady}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ display: "none" }}
           />
-        </svg>
-      </div>
+          <video
+            ref={rightVideoRef}
+            src={RIGHT_VIDEO}
+            muted
+            playsInline
+            preload="auto"
+            onLoadedData={onVideoReady}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ display: "block" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f5f3ee]/40 via-[#f5f3ee]/10 to-[#f5f3ee]" />
+        </div>
 
-      {/* Logo */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0 }}
-        className="pointer-events-none fixed z-20"
-        style={{
-          mixBlendMode: "exclusion",
-          top: 16,
-          left: 16,
-        }}
-      >
-        <svg
-          viewBox="0 0 355 110"
-          className="w-[124px] sm:w-[266px] lg:w-[355px]"
-          fill="white"
-        >
-          <text
-            x="0"
-            y="80"
-            fontFamily="Inter Tight, sans-serif"
-            fontWeight="500"
-            fontSize="90"
-            letterSpacing="-4"
-            fill="white"
+        <div className="relative z-10 flex w-full flex-col items-center px-6 text-center">
+          <div className="mb-8 flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-black/60">
+            <span className="h-px w-8 bg-black/40" />
+            UPDATED WEEKLY · CULTURE FORECAST
+            <span className="h-px w-8 bg-black/40" />
+          </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="font-black leading-[0.85] tracking-tight"
+            style={{ fontSize: "clamp(80px, 18vw, 320px)" }}
           >
-            prmpt
-          </text>
-          <circle cx="335" cy="20" r="12" stroke="white" strokeWidth="2" fill="none" />
-          <text
-            x="335"
-            y="25"
-            textAnchor="middle"
-            fontFamily="Inter Tight"
-            fontSize="14"
-            fill="white"
+            J.E.R.K
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-4 italic text-black/80"
+            style={{ fontSize: "clamp(20px, 2.5vw, 34px)", fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            R
-          </text>
-        </svg>
-      </motion.div>
-
-      {/* Caption */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.3 }}
-        className="pointer-events-none fixed z-20 text-white"
-        style={{
-          mixBlendMode: "exclusion",
-          left: window !== undefined ? undefined : 16,
-          fontSize: 12,
-          lineHeight: "140%",
-          letterSpacing: "-0.04em",
-          fontWeight: 500,
-        }}
-      >
-        <div
-          className="left-4 lg:left-8"
-          style={{
-            position: "fixed",
-            top: 118,
-            width: "calc(100vw - 32px)",
-            maxWidth: 692,
-          }}
-        >
-          <div className="lg:!top-[244px] sm:!top-[180px]">
-            When switching between videos near the center, do not reset currentTime to 0 abruptly.
-            Add a small dead zone: if cursor is within +/-50px of center, keep both videos at
-            currentTime = 0 and show whichever was last active.
+            read the room, read the future.
+          </motion.p>
+          <div className="mt-16 flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-black/60">
+            SCROLL TO ENTER ↘
           </div>
         </div>
-      </motion.div>
+      </section>
 
-      {/* Header nav */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.15 }}
-        className="pointer-events-none fixed z-20 flex items-center justify-between text-white"
-        style={{
-          mixBlendMode: "exclusion",
-          top: 16,
-          right: 16,
-          height: 30,
-        }}
-      >
-        <span
-          className="mr-6 hidden lg:inline"
-          style={{ fontSize: 15, fontWeight: 500, textTransform: "uppercase" }}
-        >
-          ABOUT
-        </span>
-        <div className="flex items-center gap-5 lg:gap-[50px]">
-          <svg
-            viewBox="0 0 40 40"
-            className="h-6 w-6 lg:h-[30px] lg:w-[30px]"
-            fill="none"
-          >
-            <path d="M0 14H40" stroke="white" strokeWidth="2.5" />
-            <path d="M0 26H40" stroke="white" strokeWidth="2.5" />
-          </svg>
-          <span
-            className="text-[13px] lg:text-[15px]"
-            style={{ fontWeight: 500, textTransform: "uppercase" }}
-          >
-            [ CART ]
-          </span>
+      {/* Trend Wall */}
+      <section id="trends" className="border-t border-black/10 px-6 py-24 lg:px-10">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <div className="text-[11px] font-semibold tracking-[0.2em] text-black/60">UPDATED WEEKLY / CULTURE FORECAST</div>
+            <h2 className="mt-4 font-black leading-[0.9] tracking-tight" style={{ fontSize: "clamp(48px, 8vw, 140px)" }}>
+              THE TREND<br />WALL
+            </h2>
+          </div>
+          <div className="hidden max-w-xs text-right text-sm leading-snug text-black/70 md:block">
+            Tracking signals across fashion, culture and behaviour.
+            <div className="mt-4 text-[11px] font-semibold tracking-[0.2em]">SCROLL TO EXPLORE ↘</div>
+          </div>
         </div>
-      </motion.div>
-
-      {/* Video canvas */}
-      <div
-        id="main-canvas"
-        ref={canvasRef}
-        className="pointer-events-none fixed left-0 z-0 overflow-hidden"
-        style={{
-          top: window !== undefined ? undefined : 0,
-          opacity: videosReady >= 2 ? 1 : 0,
-          transition: "opacity 0.3s ease",
-          inset: 0,
-        }}
-      >
-        <video
-          ref={leftVideoRef}
-          src={LEFT_VIDEO}
-          muted
-          playsInline
-          preload="auto"
-          onLoadedData={onVideoReady}
-          className="absolute inset-0 h-full w-full"
-          style={{ objectFit: "cover", display: "none" }}
-        />
-        <video
-          ref={rightVideoRef}
-          src={RIGHT_VIDEO}
-          muted
-          playsInline
-          preload="auto"
-          onLoadedData={onVideoReady}
-          className="absolute inset-0 h-full w-full"
-          style={{ objectFit: "cover", display: "block" }}
-        />
-      </div>
-
-      {/* Product info */}
-      <motion.div
-        id="outro-info"
-        ref={infoRef}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease, delay: 0.45 }}
-        data-outro-offset={166}
-        className="pointer-events-none fixed z-20 flex flex-col items-center text-white lg:left-auto"
-        style={{
-          mixBlendMode: "exclusion",
-          left: 0,
-          right: 0,
-          bottom: 48,
-        }}
-      >
-        <div className="lg:!right-8 lg:!bottom-[80px] lg:!left-auto lg:!w-[330px] w-full lg:!fixed">
-          <div className="mx-auto flex flex-col items-start lg:w-full" style={{ width: 252, marginBottom: 12 }}>
-            <div className="relative mb-2 flex items-center justify-center" style={{ width: 20, height: 20 }}>
-              <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full">
-                <circle cx="20" cy="20" r="18.75" stroke="white" strokeWidth="2" fill="none" />
-              </svg>
-              <span
-                ref={symbolRef}
-                id="circle-symbol"
-                className="relative text-[10px] lg:text-[15px]"
-                style={{ fontWeight: 500, letterSpacing: "-0.04em", textTransform: "uppercase" }}
-              >
-                8
-              </span>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+          {TREND_IMAGES.map((src, i) => (
+            <div key={i} className="group relative overflow-hidden bg-black/5" style={{ aspectRatio: "3/4" }}>
+              <img src={src} alt={`Trend ${i + 1}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute left-2 top-2 rounded-sm bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white">0{i + 1}</span>
             </div>
-            <div
-              className="w-full text-center text-[20px] lg:text-[30px]"
-              style={{ fontWeight: 500, lineHeight: "100%", letterSpacing: "-0.04em", textTransform: "uppercase" }}
-            >
-              ARCHIVE COLLECTION
-              <br />
-              "PROMPT"
+          ))}
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section id="discover" className="border-t border-black/10 bg-black text-[#f5f3ee]">
+        {STATS.map((s, i) => (
+          <div key={s.label} className={`grid gap-8 border-b border-white/10 px-6 py-20 md:grid-cols-12 lg:px-10 ${i === STATS.length - 1 ? "border-b-0" : ""}`}>
+            <div className="text-[11px] font-semibold tracking-[0.2em] text-white/60 md:col-span-2">{s.label}</div>
+            <div className="md:col-span-6">
+              <h3 className="font-black leading-[0.95] tracking-tight" style={{ fontSize: "clamp(36px, 5vw, 72px)" }}>{s.head}</h3>
+              <p className="mt-4 max-w-md text-sm text-white/70">{s.body}</p>
+            </div>
+            <div className="md:col-span-4 md:text-right">
+              <div className="font-black leading-none" style={{ fontSize: "clamp(56px, 8vw, 120px)" }}>{s.value}</div>
+              <div className="mt-2 text-[11px] font-semibold tracking-[0.2em] text-white/60">{s.sub}</div>
             </div>
           </div>
-          <div
-            className="w-full text-center text-[60px] lg:text-[80px]"
-            style={{ fontWeight: 500, lineHeight: "100%", letterSpacing: "-0.04em" }}
-          >
-            $97,33
-          </div>
+        ))}
+      </section>
+
+      {/* Features */}
+      <section id="fashion-ai" className="border-t border-black/10 px-6 py-24 lg:px-10">
+        <div className="mb-14 max-w-2xl">
+          <div className="text-[11px] font-semibold tracking-[0.2em] text-black/60">WHAT WE BUILD</div>
+          <h2 className="mt-4 font-black leading-[0.9] tracking-tight" style={{ fontSize: "clamp(40px, 6vw, 96px)" }}>
+            Tools that read culture in real time.
+          </h2>
         </div>
-      </motion.div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {FEATURES.map((f) => (
+            <article key={f.n} className="group border border-black/10 bg-white/40 p-6 transition-colors hover:bg-white">
+              <div className="mb-4 overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                <img src={f.img} alt={f.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.2em] text-black/60">
+                <span>{f.n}</span>
+                <span>{f.tag}</span>
+              </div>
+              <h3 className="mt-3 text-2xl font-black tracking-tight lg:text-3xl">{f.title}</h3>
+              <p className="mt-2 text-sm text-black/70">{f.body}</p>
+              <a href="#" className="mt-4 inline-block text-[12px] font-bold tracking-[0.2em] underline underline-offset-4">EXPLORE ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      {/* View button */}
-      <div
-        id="outro-buy"
-        ref={buyRef}
-        className="pointer-events-none fixed z-20 flex items-center justify-center"
-        style={{
-          mixBlendMode: "exclusion",
-          background: "#fff",
-          borderRadius: 1335,
-          transformOrigin: "right bottom",
-          transform: "scale(0)",
-          left: 16,
-          right: 16,
-          bottom: 60,
-          height: 100,
-        }}
-      >
-        <span
-          className="text-[72px] lg:text-[110px]"
-          style={{ fontWeight: 500, letterSpacing: "-0.04em", color: "#fff", mixBlendMode: "exclusion" }}
-        >
-          view
-        </span>
-      </div>
+      {/* Editorial */}
+      <section id="editorial" className="border-t border-black/10 px-6 py-24 lg:px-10">
+        <div className="mb-14 flex items-end justify-between">
+          <div>
+            <div className="text-[11px] font-semibold tracking-[0.2em] text-black/60">J.E.R.K EDITORIAL</div>
+            <h2 className="mt-4 font-black leading-[0.9] tracking-tight" style={{ fontSize: "clamp(40px, 6vw, 96px)" }}>
+              CULTURE IN<br />MOTION.
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-right text-sm text-black/70 md:block">
+            Signals, stories and films tracking what is moving culture forward.
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { tag: "FASHION", title: "For Anne Hathaway, the Devil's in the Details", meta: "LIVE SIGNAL ↗", img: "https://thejerk.in/images/1.jpg" },
+            { tag: "TREND REPORT", title: "Top Fashion Trends That Will Explode This Month", meta: "5 min read ↗", img: "https://thejerk.in/images/3.jpg" },
+            { tag: "FILM", title: "How to Make Your Outfits Better", meta: "WATCH FILM ↗", img: "https://thejerk.in/images/6.jpg" },
+          ].map((e) => (
+            <article key={e.title} className="group">
+              <div className="overflow-hidden bg-black/5" style={{ aspectRatio: "4/5" }}>
+                <img src={e.img} alt={e.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+              <div className="mt-4 text-[11px] font-semibold tracking-[0.2em] text-black/60">{e.tag}</div>
+              <h3 className="mt-2 text-xl font-black leading-tight">{e.title}</h3>
+              <div className="mt-3 text-[12px] font-bold tracking-[0.2em]">{e.meta}</div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-      {/* White overlay */}
-      <div
-        id="outro-overlay"
-        ref={overlayRef}
-        className="pointer-events-none fixed inset-0 z-[12]"
-        style={{ background: "#fff", opacity: 0 }}
-      />
-
-      {/* Footer */}
-      <div
-        id="outro-footer"
-        ref={footerRef}
-        className="pointer-events-none fixed flex items-center gap-8 text-white lg:gap-20"
-        style={{
-          mixBlendMode: "exclusion",
-          left: 16,
-          right: 16,
-          bottom: 24,
-          opacity: 0,
-          fontWeight: 500,
-          fontSize: 11,
-          letterSpacing: "-0.02em",
-          textTransform: "uppercase",
-          zIndex: 20,
-          justifyContent: "space-between",
-        }}
-      >
-        <span>PRMPT (R) 2026</span>
-        <span>PRIVACY POLICY</span>
-      </div>
-
-      {/* Black panel with gallery */}
-      <div
-        ref={panelRef}
-        className="fixed inset-0 z-10 bg-black"
-        style={{ transform: "translateY(100vh)" }}
-      >
-        <div
-          ref={wrapRef}
-          className="w-full"
-          style={{ paddingTop: "min(400px, 40vh)" }}
-        >
-          <div
-            className="grid gap-2 px-2"
-            style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-          >
-            {layout.map((idx, i) => {
-              const col = i % cols;
-              const isLeft = col < cols / 2;
-              if (idx === -1) {
-                return <div key={i} style={{ aspectRatio: "2 / 3" }} />;
-              }
+      {/* FAQ */}
+      <section className="border-t border-black/10 px-6 py-24 lg:px-10">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 className="font-black leading-[0.9] tracking-tight" style={{ fontSize: "clamp(40px, 5vw, 72px)" }}>
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-4 max-w-sm text-sm text-black/70">
+              Everything you need to know about J.E.R.K, our data, and how we forecast what comes next.
+            </p>
+          </div>
+          <div className="md:col-span-8">
+            {FAQS.map((f, i) => {
+              const open = openFaq === i;
               return (
-                <div
-                  key={i}
-                  className="bp-card overflow-hidden"
-                  style={{
-                    aspectRatio: "2 / 3",
-                    transform: "scale(0)",
-                    transformOrigin: isLeft ? "right bottom" : "left bottom",
-                  }}
-                >
-                  <img
-                    src={IMAGES[idx]}
-                    alt={`Archive ${idx + 1}`}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
+                <div key={f.q} className="border-b border-black/10">
+                  <button
+                    onClick={() => setOpenFaq(open ? null : i)}
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className="text-[11px] font-semibold tracking-[0.2em] text-black/50">0{i + 1}</span>
+                      <span className="text-lg font-bold md:text-xl">{f.q}</span>
+                    </span>
+                    <span className="text-2xl">{open ? "−" : "+"}</span>
+                  </button>
+                  {open && <p className="pb-6 pl-10 pr-6 text-sm text-black/70">{f.a}</p>}
                 </div>
               );
             })}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* CTA */}
+      <section id="get-started" className="border-t border-black/10 bg-[#3d2b6b] px-6 py-32 text-center text-white lg:px-10">
+        <div className="text-[11px] font-semibold tracking-[0.2em] text-white/60">WEEKLY SIGNAL</div>
+        <h2 className="mx-auto mt-4 max-w-4xl font-black leading-[0.9] tracking-tight" style={{ fontSize: "clamp(40px, 7vw, 110px)" }}>
+          One sharp fashion and culture update, delivered every week.
+        </h2>
+        <form className="mx-auto mt-10 flex max-w-md items-center gap-2 border-b border-white/40 pb-2" onSubmit={(e) => e.preventDefault()}>
+          <input
+            type="email"
+            placeholder="your@email.com"
+            className="w-full bg-transparent text-white placeholder:text-white/40 focus:outline-none"
+          />
+          <button className="text-[12px] font-bold tracking-[0.2em]">SUBSCRIBE ↗</button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-black/10 bg-black px-6 py-12 text-[#f5f3ee] lg:px-10">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <div className="text-3xl font-black tracking-tight">J.E.R.K</div>
+            <div className="mt-2 text-[11px] font-semibold tracking-[0.2em] text-white/50">EST. 2026 · CULTURE FORECAST</div>
+          </div>
+          <div className="flex flex-wrap gap-6 text-[12px] font-semibold tracking-[0.2em]">
+            <a href="#trends" className="hover:opacity-70">TRENDS</a>
+            <a href="#editorial" className="hover:opacity-70">EDITORIAL</a>
+            <a href="#fashion-ai" className="hover:opacity-70">FASHION AI</a>
+            <a href="#pricing" className="hover:opacity-70">PRICING</a>
+            <a href="#" className="hover:opacity-70">PRIVACY</a>
+          </div>
+        </div>
+        <div className="mt-10 text-[11px] tracking-[0.2em] text-white/40">© {new Date().getFullYear()} J.E.R.K — READ THE ROOM, READ THE FUTURE.</div>
+      </footer>
     </div>
   );
 }
